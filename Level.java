@@ -101,13 +101,8 @@ public class Level {
         }
     }
 
-    // Vrai si la souris est sur une porte ouverte et que le chat (s'il existe) est vaincu
+    // Vrai si la souris est sur une porte ouverte (le chat n'a pas besoin d'être vaincu)
     public boolean niveauTermine(Souris s){
-
-        if (chat != null && chat.estVivant()) {
-            return false;
-        }
-    
         Element e = getElement(s.getxPosition(), s.getyPosition());
         if (e instanceof Porte) {
             Porte p = (Porte) e;
@@ -226,10 +221,10 @@ public class Level {
         Level l = new Level(3, 10, 10);
         l.setDepart(1, 1);
         l.construireDepuisPlan(plan, 0);
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 7; i++) {
             l.placerAuHasard(new Piege(0, 0, 1), r);
         }
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 2; i++) {
             l.placerAuHasard(new Fromage(0, 0, 1), r);
         }
         for (int i = 0; i < 3; i++) {

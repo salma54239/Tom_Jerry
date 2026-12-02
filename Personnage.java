@@ -1,61 +1,116 @@
 public abstract class Personnage {
     protected String Nom;
-    protected int PointsDeVie;
+    protected int PointsDeVieMax;
     protected int xPosition;
     protected int yPosition;
+    protected int PointsDeVie;
 
-public Personnage(String p_nom, int p_pointsDeVie, int p_xPosition, int p_yPosition) {
+    public Personnage(String p_nom, int p_pointsDeVieMax, int p_xPosition, int p_yPosition) {
+
+        if (p_nom == null || p_nom.isEmpty()) {
+            throw new IllegalArgumentException("Le nom ne peut pas être vide.");
+        }
+
+        if (p_pointsDeVieMax < 0) {
+            throw new IllegalArgumentException("Les points de vie max ne peuvent pas être négatifs.");
+        }
+
         this.Nom = p_nom;
-        this.PointsDeVie = p_pointsDeVie;
+        this.PointsDeVieMax = p_pointsDeVieMax;
+        this.PointsDeVie = p_pointsDeVieMax;
         this.xPosition = p_xPosition;
         this.yPosition = p_yPosition;
+    }
+
+    public void deplacer(int p_dx, int p_dy) {
+        xPosition += p_dx;
+        yPosition += p_dy;
+    }
+
+    // Place le personnage sur une case (utilisé par Level.ajouterSouris)
+    public void setPosition(int p_x, int p_y) {
+        this.xPosition = p_x;
+        this.yPosition = p_y;
+    }
+
+    public void subirDegats(int p_degats) {
+        if (p_degats > 0) {
+            PointsDeVie = PointsDeVie - p_degats;
+
+            if (PointsDeVie < 0) {
+                PointsDeVie = 0;
+            }
+        }
+    }
+
+    public void soigner(int p_soin) {
+        if (p_soin > 0 && estVivant()) {
+            PointsDeVie = PointsDeVie + p_soin;
+            if (PointsDeVie > PointsDeVieMax) {
+                PointsDeVie = PointsDeVieMax;
+            }
+        }
+    }
+
+    public boolean estVivant() {
+        return PointsDeVie > 0;
+    }
+
+    // Par défaut ne fait rien : seule la classe Chat attaque vraiment
+    // (la Souris n'a pas besoin de la redéfinir)
+    public void attaquer(Personnage cible) {
     }
 
     public String getNom() {
         return Nom;
     }
 
-    public void setNom(String p_nom) {
-        Nom = p_nom;
-    }
-
     public int getPointsDeVie() {
         return PointsDeVie;
     }
 
-    public void setPointsDeVie(int p_pointsDeVie) {
-        PointsDeVie = p_pointsDeVie;
+    public int getPointsDeVieMax() {
+        return PointsDeVieMax;
     }
 
+    // Getters utilisés par Labyrinthe, Level et Main (x minuscule)
     public int getxPosition() {
         return xPosition;
-    }
-
-    public void setxPosition(int p_xPosition) {
-        this.xPosition = p_xPosition;
     }
 
     public int getyPosition() {
         return yPosition;
     }
 
-    public void setyPosition(int p_yPosition) {
-        this.yPosition = p_yPosition;
-    }  
-     // Place le personnage sur la case (x, y)
-     public void setPosition(int x, int y) {
-        this.xPosition = x;
-        this.yPosition = y;
+    // Variantes avec majuscule (utilisées dans Chat)
+    public int getXPosition() {
+        return xPosition;
     }
 
-    // Avance de dx en x et de dy en y
-    public void deplacer(int dx, int dy) {
-        this.xPosition += dx;
-        this.yPosition += dy;
+    public int getYPosition() {
+        return yPosition;
     }
 
-    // Vrai s'il reste des points de vie
-    public boolean estVivant() {
-        return PointsDeVie > 0;
+    // Setters
+    public void setNom(String nom) {
+        if (nom == null || nom.isEmpty()) {
+            throw new IllegalArgumentException("Nom invalide.");
+        }
+        this.Nom = nom;
+    }
+
+    public void setPointsDeVie(int pointsDeVie) {
+        if (pointsDeVie < 0) {
+            throw new IllegalArgumentException("Points de vie invalides.");
+        }
+        this.PointsDeVie = pointsDeVie;
+    }
+
+    public void setXPosition(int xPosition) {
+        this.xPosition = xPosition;
+    }
+
+    public void setYPosition(int yPosition) {
+        this.yPosition = yPosition;
     }
 }

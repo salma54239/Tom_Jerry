@@ -32,7 +32,7 @@ public class Labyrinthe {
     }
     
 
-    // Un tour de jeu : renvoie "" si la souris a avancé, sinon le message d'erreur
+    // Un tour de jeu : renvoie "" si la souris a avancé, sinon un message
     public String jouerTour(int dx, int dy){
         Level level = getLevelActuel();
         int nx = souris.getxPosition() + dx;
@@ -55,7 +55,7 @@ public class Labyrinthe {
             chat.Attaque(souris);
             chat.setPointsDeVie(chat.getPointsDeVie() - 1);
             if (!chat.estVivant()) {
-                return "Tom est vaincu ! La porte est libre";
+                return "Tom est vaincu !";
             }
             return "Tom te griffe ! Il reste " + chat.getPointsDeVie() + " PV à Tom";
         }
@@ -67,6 +67,16 @@ public class Labyrinthe {
             souris.setNombreclé(0);
             if (!estGagne()) {
                 levelSuivant();
+            }
+            return "";
+        }
+
+        // Tour du chat : il poursuit la souris (ou l'attaque s'il est à côté)
+        if (chat != null && chat.estVivant() && souris.estVivant()) {
+            int pvAvant = souris.getPointsDeVie();
+            chat.poursuivre(souris, this);
+            if (souris.getPointsDeVie() < pvAvant) {
+                return "Tom t'attaque ! Il te reste " + souris.getPointsDeVie() + " PV";
             }
         }
         return "";
