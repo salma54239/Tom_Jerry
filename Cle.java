@@ -4,9 +4,10 @@ public class Cle extends Element {
         super(x, y);
     }
 
+    // La souris ramasse la clé
     @Override
     public void interagir(Souris souris) {
-        souris.ajouterCle();
+        souris.GrabKey();
     }
 
     @Override

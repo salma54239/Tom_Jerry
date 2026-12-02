@@ -7,14 +7,16 @@ public class Piege extends Element {
         this.degats = degats;
     }
 
+    // La souris perd des points de vie
     @Override
     public void interagir(Souris souris) {
-
-        souris.subirDegats(degats); // a voir dans la classe souris
+        for (int i = 0; i < degats; i++) {
+            souris.LoseLife();
+        }
     }
 
     @Override
     public char getSymbole() {
-        return 'P';
+        return 'X';
     }
 }
