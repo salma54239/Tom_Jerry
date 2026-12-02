@@ -17,7 +17,7 @@ public class Labyrinthe {
         this.souris = new Souris("Jerry", 5, 0, 0, 0);
         niveaux.add(Level.creerLevel1(random));
         niveaux.add(Level.creerLevel2(random));
-        // niveaux.add(Level.creerLevel3(random));
+        niveaux.add(Level.creerLevel3(random));
         this.actuellevel = 0;
         getLevelActuel().ajouterSouris(souris);
     }
@@ -50,19 +50,24 @@ public class Labyrinthe {
             return "La porte est fermée : il faut 3 clés";
         }
 
-        // Chat chat = level.getChat();
-        // if (chat != null && chat.estVivant() && chat.getxPosition() == nx && chat.getyPosition() == ny) {
-        //     Combat combat = level.lancerCombat(souris);
-        //     while (!combat.estTermine()) {
-        //         combat.jouerTour();
-        //     }
-        //     return "Combat contre Tom !";
-        // }
+        Chat chat = level.getChat();
+        if (chat != null && chat.estVivant() && chat.getxPosition() == nx && chat.getyPosition() == ny) {
+            chat.Attaque(souris);
+            chat.setPointsDeVie(chat.getPointsDeVie() - 1);
+            if (!chat.estVivant()) {
+                return "Tom est vaincu ! La porte est libre";
+            }
+            return "Tom te griffe ! Il reste " + chat.getPointsDeVie() + " PV à Tom";
+        }
 
         souris.deplacer(dx, dy);
         level.interagirAvec(souris);
-        if (level.niveauTermine(souris) && !estGagne()) {
-            levelSuivant();
+        if (level.niveauTermine(souris)) {
+            // Fin de niveau : les clés sont remises à zéro (aussi au dernier level)
+            souris.setNombreclé(0);
+            if (!estGagne()) {
+                levelSuivant();
+            }
         }
         return "";
     }
@@ -70,6 +75,7 @@ public class Labyrinthe {
     public void levelSuivant(){
         if (actuellevel < niveaux.size() - 1) {
             actuellevel++;
+            souris.setNombreclé(0);
             getLevelActuel().ajouterSouris(souris);
         }
     }
