@@ -10,22 +10,20 @@ public class Level {
     private int departx;
     private int departy;
     private ArrayList<Element> elements = new ArrayList<>();
-    // private Chat chat;
+    private Chat chat;
 
     /** Méthode */
     public Level(int num, int lar, int lon){
         this.numero = num;
         this.width = lar;
         this.heigth = lon;
-        // this.chat = null;
+        this.chat = null;
     }
 
-    /*
     // Met le chat dans le level (seulement au level 3)
     public void setChat(Chat c){
         this.chat = c;
     }
-    */
 
     public int getNumero(){
         return numero;
@@ -39,11 +37,10 @@ public class Level {
         return heigth;
     }
 
-    /*
     public Chat getChat(){
         return chat;
     }
-    */
+
 
     // Fixe la case où la souris commence le level
     public void setDepart(int x, int y){
@@ -106,11 +103,11 @@ public class Level {
 
     // Vrai si la souris est sur une porte ouverte et que le chat (s'il existe) est vaincu
     public boolean niveauTermine(Souris s){
-        /*
+
         if (chat != null && chat.estVivant()) {
             return false;
         }
-        */
+    
         Element e = getElement(s.getxPosition(), s.getyPosition());
         if (e instanceof Porte) {
             Porte p = (Porte) e;
@@ -127,8 +124,8 @@ public class Level {
                 Element e = getElement(x, y);
                 if (s.getxPosition() == x && s.getyPosition() == y) {
                     ligne += "S ";
-                // } else if (chat != null && chat.estVivant() && chat.getxPosition() == x && chat.getyPosition() == y) {
-                //     ligne += "C ";
+                } else if (chat != null && chat.estVivant() && chat.getxPosition() == x && chat.getyPosition() == y) {
+                    ligne += "C ";
                 } else if (e != null) {
                     ligne += e.getSymbole() + " ";
                 } else {
@@ -208,7 +205,7 @@ public class Level {
     // public Combat lancerCombat(Souris s){
     //     return new Combat(s, chat);
     // }
-    /*
+    
     // Level 3 : le chat garde la dernière porte
     public static Level creerLevel3(Random r){
         String[] plan = {
@@ -226,8 +223,8 @@ public class Level {
         Level l = new Level(3, 10, 10);
         l.setDepart(1, 1);
         l.construireDepuisPlan(plan, 0);
-        l.setChat(new Chat("Tom", 10, 8, 8));
+        l.setChat(new Chat("Tom", 3, 8, 8));
         return l;
     }
-    */
+    
 }

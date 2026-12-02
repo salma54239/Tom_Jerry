@@ -60,6 +60,8 @@ public class Main extends JPanel {
         super.paintComponent(g);
         Level level = jeu.getLevelActuel();
         Souris souris = jeu.getSouris();
+        Chat chat = level.getChat();
+
 
         for (int y = 0; y < level.getHeight(); y++) {
             for (int x = 0; x < level.getWidth(); x++) {
@@ -85,10 +87,9 @@ public class Main extends JPanel {
                     g.setColor(new Color(250, 210, 60));
                     g.fillRect(x * TAILLE + 12, y * TAILLE + 18, 26, 16);
                 }
-
-                if (e instanceof Cle) {
-                    g.setColor(new Color(230, 180, 20));
-                    g.fillOval(x * TAILLE + 15, y * TAILLE + 15, 20, 20);
+                if (chat != null && chat.estVivant()) {
+                    g.setColor(new Color(70, 110, 200));
+                    g.fillOval(chat.getxPosition() * TAILLE + 4, chat.getyPosition() * TAILLE + 4, TAILLE - 8, TAILLE - 8);
                 }
             }
         }
