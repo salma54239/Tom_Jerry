@@ -18,6 +18,7 @@ public class Labyrinthe {
         niveaux.add(Level.creerLevel1(random));
         niveaux.add(Level.creerLevel2(random));
         niveaux.add(Level.creerLevel3(random));
+        niveaux.add(Level.creerLevel4(random));
         this.actuellevel = 0;
         getLevelActuel().ajouterSouris(souris);
     }
@@ -25,6 +26,23 @@ public class Labyrinthe {
     // Renvoie le level en cours
     public Level getLevelActuel(){
         return niveaux.get(actuellevel);
+    }
+
+    // Dimensions du plus grand level (pour dimensionner la fenêtre)
+    public int getLargeurMax(){
+        int max = 0;
+        for (Level l : niveaux) {
+            max = Math.max(max, l.getWidth());
+        }
+        return max;
+    }
+
+    public int getHauteurMax(){
+        int max = 0;
+        for (Level l : niveaux) {
+            max = Math.max(max, l.getHeight());
+        }
+        return max;
     }
 
     public Souris getSouris(){
@@ -50,14 +68,15 @@ public class Labyrinthe {
             return "La porte est fermée : il faut 3 clés";
         }
 
-        Chat chat = level.getChat();
-        if (chat != null && chat.estVivant() && chat.getxPosition() == nx && chat.getyPosition() == ny) {
-            chat.Attaque(souris);
-            chat.setPointsDeVie(chat.getPointsDeVie() - 1);
-            if (!chat.estVivant()) {
-                return "Tom est vaincu !";
+        // Si un chat est sur la case visée, la souris le combat au lieu d'avancer
+        Chat cible = level.getChatEn(nx, ny);
+        if (cible != null) {
+            cible.Attaque(souris);
+            cible.setPointsDeVie(cible.getPointsDeVie() - 1);
+            if (!cible.estVivant()) {
+                return cible.getNom() + " est vaincu !";
             }
-            return "Tom te griffe ! Il reste " + chat.getPointsDeVie() + " PV à Tom";
+            return cible.getNom() + " te griffe ! Il reste " + cible.getPointsDeVie() + " PV à " + cible.getNom();
         }
 
         souris.deplacer(dx, dy);
@@ -71,15 +90,39 @@ public class Labyrinthe {
             return "";
         }
 
-        // Tour du chat : il poursuit la souris (ou l'attaque s'il est à côté)
-        if (chat != null && chat.estVivant() && souris.estVivant()) {
+        // Tour des chats : chacun poursuit la souris (ou l'attaque s'il est à côté)
+        String message = "";
+        for (Chat chat : level.getChats()) {
+            if (!chat.estVivant() || !souris.estVivant()) {
+                continue;
+            }
             int pvAvant = souris.getPointsDeVie();
+            int ancienX = chat.getxPosition();
+            int ancienY = chat.getyPosition();
+
             chat.poursuivre(souris, this);
+
+            // Deux chats ne peuvent pas être sur la même case
+            if (autreChatSurLaCase(level, chat)) {
+                chat.setPosition(ancienX, ancienY);
+            }
             if (souris.getPointsDeVie() < pvAvant) {
-                return "Tom t'attaque ! Il te reste " + souris.getPointsDeVie() + " PV";
+                message = chat.getNom() + " t'attaque ! Il te reste " + souris.getPointsDeVie() + " PV";
             }
         }
-        return "";
+        return message;
+    }
+
+    // Vrai si un autre chat vivant est sur la même case que ce chat
+    private boolean autreChatSurLaCase(Level level, Chat chat){
+        for (Chat c : level.getChats()) {
+            if (c != chat && c.estVivant()
+                    && c.getxPosition() == chat.getxPosition()
+                    && c.getyPosition() == chat.getyPosition()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void levelSuivant(){

@@ -17,7 +17,7 @@ public class Main extends JPanel {
 
     public Main(Labyrinthe jeu){
         this.jeu = jeu;
-        setPreferredSize(new Dimension(12 * TAILLE, 10 * TAILLE + 60));
+        setPreferredSize(new Dimension(jeu.getLargeurMax() * TAILLE, jeu.getHauteurMax() * TAILLE + 60));
         setFocusable(true);
 
         addKeyListener(new KeyAdapter() {
@@ -60,7 +60,6 @@ public class Main extends JPanel {
         super.paintComponent(g);
         Level level = jeu.getLevelActuel();
         Souris souris = jeu.getSouris();
-        Chat chat = level.getChat();
 
 
         for (int y = 0; y < level.getHeight(); y++) {
@@ -87,10 +86,16 @@ public class Main extends JPanel {
                     g.setColor(new Color(250, 210, 60));
                     g.fillRect(x * TAILLE + 12, y * TAILLE + 18, 26, 16);
                 }
-                if (chat != null && chat.estVivant()) {
-                    g.setColor(new Color(70, 110, 200));
-                    g.fillOval(chat.getxPosition() * TAILLE + 4, chat.getyPosition() * TAILLE + 4, TAILLE - 8, TAILLE - 8);
-                }
+            }
+        }
+
+        // Un chat par couleur : Tom en bleu, Sylvestre en violet
+        Color[] couleursChats = { new Color(70, 110, 200), new Color(140, 80, 180) };
+        for (int i = 0; i < level.getChats().size(); i++) {
+            Chat c = level.getChats().get(i);
+            if (c.estVivant()) {
+                g.setColor(couleursChats[i % couleursChats.length]);
+                g.fillOval(c.getxPosition() * TAILLE + 4, c.getyPosition() * TAILLE + 4, TAILLE - 8, TAILLE - 8);
             }
         }
 
