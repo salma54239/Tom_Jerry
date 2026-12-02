@@ -1,0 +1,88 @@
+import java.util.*;
+
+public class RechercheChemin {
+
+    public static List<Position> trouverChemin(
+            Labyrinthe labyrinthe,
+            Position depart,
+            Position arrivee) {
+
+        // File contenant les cases à explorer
+        Queue<Position> file = new ArrayDeque<>();
+
+        // Ensemble des cases déjà visitées
+        Set<Position> visites = new HashSet<>();
+
+        // Permet de retrouver le chemin parcouru
+        Map<Position, Position> parents = new HashMap<>();
+
+        // Directions possibles : droite, gauche, bas, haut
+        int[][] directions = {
+            {1, 0},
+            {-1, 0},
+            {0, 1},
+            {0, -1}
+        };
+
+        // Vérification des positions
+        if (!labyrinthe.estAccessible(depart.x, depart.y)
+                || !labyrinthe.estAccessible(arrivee.x, arrivee.y)) {
+            return new ArrayList<>();
+        }
+
+        // Ajout de la position du chat
+        file.add(depart);
+        visites.add(depart);
+
+        // Exploration du labyrinthe
+        while (!file.isEmpty()) {
+
+            Position actuelle = file.poll();
+
+            // La souris a été trouvée
+            if (actuelle.equals(arrivee)) {
+
+                List<Position> chemin = new ArrayList<>();
+
+                Position p = arrivee;
+
+                // Reconstruction du chemin
+                while (p != null) {
+                    chemin.add(p);
+                    p = parents.get(p);
+                }
+
+                // Remettre le chemin dans le bon sens
+                Collections.reverse(chemin);
+
+                return chemin;
+            }
+
+            // Exploration des quatre cases voisines
+            for (int[] direction : directions) {
+
+                int nx = actuelle.x + direction[0];
+                int ny = actuelle.y + direction[1];
+
+                Position voisin = new Position(nx, ny);
+
+                // Vérifier que la case est accessible
+                // et qu'elle n'a pas déjà été visitée
+                if (labyrinthe.estAccessible(nx, ny)
+                        && !visites.contains(voisin)) {
+
+                    visites.add(voisin);
+
+                    // Mémoriser d'où vient le chat
+                    parents.put(voisin, actuelle);
+
+                    // Ajouter la case à explorer
+                    file.add(voisin);
+                }
+            }
+        }
+
+        // Aucun chemin trouvé
+        return new ArrayList<>();
+    }
+}
