@@ -8,19 +8,34 @@ import java.util.Random;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+/**
+ * Vue graphique du jeu « Jerry et le Labyrinthe ».
+ * Cette classe affiche le niveau courant et permet au joueur de déplacer Jerry
+ * à l'aide des flèches directionnelles ou des touches ZQSD/WASD.
+ */
 public class Main extends JPanel {
 
+    /** Taille, en pixels, d'une case du labyrinthe. */
     private static final int TAILLE = 50;
 
+    /** Objet qui gère les règles et l'état du jeu. */
     private Labyrinthe jeu;
+
+    /** Texte affiché sous la carte pour informer le joueur. */
     private String message = "Ramasse les clés puis va à la porte";
 
+    /**
+     * Crée la fenêtre de jeu et associe les commandes clavier au déplacement.
+     *
+     * @param jeu instance du labyrinthe à afficher et à contrôler
+     */
     public Main(Labyrinthe jeu){
         this.jeu = jeu;
         setPreferredSize(new Dimension(jeu.getLargeurMax() * TAILLE, jeu.getHauteurMax() * TAILLE + 60));
         setFocusable(true);
 
         addKeyListener(new KeyAdapter() {
+            @Override
             public void keyPressed(KeyEvent ev){
                 int touche = ev.getKeyCode();
                 if (touche == KeyEvent.VK_UP || touche == KeyEvent.VK_W) bouger(0, -1);
@@ -31,7 +46,13 @@ public class Main extends JPanel {
         });
     }
 
-    // Fait jouer un tour au labyrinthe, puis met à jour le message et redessine
+    /**
+     * Fait jouer un tour, actualise le message d'information puis demande
+     * le rafraîchissement de l'affichage.
+     *
+     * @param dx déplacement horizontal (-1 à gauche, 1 à droite, 0 sinon)
+     * @param dy déplacement vertical (-1 vers le haut, 1 vers le bas, 0 sinon)
+     */
     private void bouger(int dx, int dy){
         if (jeu.estGagne() || jeu.estPerdu()) {
             return;
@@ -55,19 +76,24 @@ public class Main extends JPanel {
         repaint();
     }
 
-    // Dessine le level en cours : une couleur par type de case
+    /**
+     * Dessine le niveau courant, ses éléments, les chats, Jerry et les
+     * informations de progression.
+     *
+     * @param g contexte graphique utilisé pour dessiner le panneau
+     */
+    @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
         Level level = jeu.getLevelActuel();
         Souris souris = jeu.getSouris();
 
-
         for (int y = 0; y < level.getHeight(); y++) {
             for (int x = 0; x < level.getWidth(); x++) {
                 Element e = level.getElement(x, y);
-                if (e instanceof Mur) 
+                if (e instanceof Mur)
                     g.setColor(new Color(60, 60, 70));
-                else if (e instanceof Porte) 
+                else if (e instanceof Porte)
                     g.setColor(new Color(150, 90, 40));
                 else g.setColor(new Color(235, 230, 215));
                 g.fillRect(x * TAILLE, y * TAILLE, TAILLE, TAILLE);
@@ -109,6 +135,11 @@ public class Main extends JPanel {
         g.drawString(message, 10, bas + 48);
     }
 
+    /**
+     * Point d'entrée du programme : initialise le jeu et crée sa fenêtre.
+     *
+     * @param args arguments de la ligne de commande (non utilisés)
+     */
     public static void main(String[] args){
         Labyrinthe jeu = new Labyrinthe(new Random());
 

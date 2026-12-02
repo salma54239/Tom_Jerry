@@ -1,17 +1,30 @@
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Gère le déroulement du jeu : les niveaux, les déplacements de Jerry,
+ * les interactions avec les éléments et les actions des chats.
+ */
 public class Labyrinthe {
 
-    /** Attribut */
+    /** Liste des niveaux parcourus dans l'ordre. */
     private ArrayList<Level> niveaux = new ArrayList<>();
+
+    /** Personnage contrôlé par le joueur. */
     private Souris souris;
+
+    /** Indice du niveau actuellement joué dans la liste {@code niveaux}. */
     private int actuellevel;
+
+    /** Générateur utilisé pour placer aléatoirement les éléments des niveaux. */
     private Random random;
 
-    /** Méthode */
-
-    // Crée la souris une seule fois, puis les levels, et place la souris au départ
+    /**
+     * Construit une nouvelle partie composée de quatre niveaux et place
+     * Jerry au point de départ du premier niveau.
+     *
+     * @param random générateur de nombres aléatoires utilisé pour créer les niveaux
+     */
     public Labyrinthe(Random random){
         this.random = random;
         this.souris = new Souris("Jerry", 5, 0, 0, 0);
@@ -23,12 +36,20 @@ public class Labyrinthe {
         getLevelActuel().ajouterSouris(souris);
     }
 
-    // Renvoie le level en cours
+    /**
+     * Renvoie le niveau actuellement joué.
+     *
+     * @return niveau correspondant à l'indice courant
+     */
     public Level getLevelActuel(){
         return niveaux.get(actuellevel);
     }
 
-    // Dimensions du plus grand level (pour dimensionner la fenêtre)
+    /**
+     * Calcule la largeur maximale parmi tous les niveaux.
+     *
+     * @return largeur maximale, exprimée en cases
+     */
     public int getLargeurMax(){
         int max = 0;
         for (Level l : niveaux) {
@@ -37,6 +58,11 @@ public class Labyrinthe {
         return max;
     }
 
+    /**
+     * Calcule la hauteur maximale parmi tous les niveaux.
+     *
+     * @return hauteur maximale, exprimée en cases
+     */
     public int getHauteurMax(){
         int max = 0;
         for (Level l : niveaux) {
@@ -45,12 +71,26 @@ public class Labyrinthe {
         return max;
     }
 
+    /**
+     * Renvoie le personnage contrôlé par le joueur.
+     *
+     * @return instance de Jerry
+     */
     public Souris getSouris(){
         return souris;
     }
-    
 
-    // Un tour de jeu : renvoie "" si la souris a avancé, sinon un message
+    /**
+     * Effectue un tour de jeu à partir du déplacement demandé.
+     * Le déplacement peut être bloqué, déclencher un combat ou faire
+     * interagir Jerry avec une case. Si Jerry ne termine pas le niveau,
+     * les chats vivants jouent ensuite leur tour.
+     *
+     * @param dx variation horizontale de la position (-1, 0 ou 1)
+     * @param dy variation verticale de la position (-1, 0 ou 1)
+     * @return chaîne vide si aucune information particulière n'est à afficher,
+     *         sinon un message décrivant le résultat de l'action
+     */
     public String jouerTour(int dx, int dy){
         Level level = getLevelActuel();
         int nx = souris.getxPosition() + dx;
@@ -113,7 +153,14 @@ public class Labyrinthe {
         return message;
     }
 
-    // Vrai si un autre chat vivant est sur la même case que ce chat
+    /**
+     * Vérifie si un autre chat vivant occupe la même case que le chat indiqué.
+     *
+     * @param level niveau dans lequel effectuer la vérification
+     * @param chat chat dont on vérifie la position
+     * @return {@code true} si un autre chat vivant partage sa case,
+     *         {@code false} sinon
+     */
     private boolean autreChatSurLaCase(Level level, Chat chat){
         for (Chat c : level.getChats()) {
             if (c != chat && c.estVivant()
@@ -125,6 +172,10 @@ public class Labyrinthe {
         return false;
     }
 
+    /**
+     * Passe au niveau suivant lorsqu'il en reste un et replace Jerry
+     * sur le point de départ de ce nouveau niveau.
+     */
     public void levelSuivant(){
         if (actuellevel < niveaux.size() - 1) {
             actuellevel++;
@@ -133,12 +184,20 @@ public class Labyrinthe {
         }
     }
 
-    // Gagné quand le dernier level est terminé
+    /**
+     * Vérifie si Jerry a terminé le dernier niveau.
+     *
+     * @return {@code true} si le dernier niveau est terminé, {@code false} sinon
+     */
     public boolean estGagne(){
         return actuellevel == niveaux.size() - 1 && getLevelActuel().niveauTermine(souris);
     }
 
-    // Perdu quand la souris n'a plus de points de vie
+    /**
+     * Vérifie si Jerry est encore en vie.
+     *
+     * @return {@code true} si Jerry n'a plus de points de vie, {@code false} sinon
+     */
     public boolean estPerdu(){
         return !souris.estVivant();
     }

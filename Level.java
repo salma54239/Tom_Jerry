@@ -1,46 +1,99 @@
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Représente un niveau du labyrinthe.
+ * Un niveau contient une carte, des éléments (murs, portes, clés, pièges,
+ * fromages) et éventuellement des chats.
+ */
 public class Level {
 
-    /** Attribut */
-    private int numero; // numero du level
+    /** Numéro du niveau. */
+    private int numero;
+
+    /** Largeur de la carte, en cases. */
     private int width;
+
+    /** Hauteur de la carte, en cases. */
     private int heigth;
+
+    /** Coordonnée horizontale du point de départ de Jerry. */
     private int departx;
+
+    /** Coordonnée verticale du point de départ de Jerry. */
     private int departy;
+
+    /** Éléments présents sur la carte. */
     private ArrayList<Element> elements = new ArrayList<>();
+
+    /** Chats présents dans le niveau. */
     private ArrayList<Chat> chats = new ArrayList<>();
 
-    /** Méthode */
+    /**
+     * Crée un niveau de dimensions données.
+     *
+     * @param num numéro attribué au niveau
+     * @param lar largeur de la carte, en cases
+     * @param lon hauteur de la carte, en cases
+     */
     public Level(int num, int lar, int lon){
         this.numero = num;
         this.width = lar;
         this.heigth = lon;
     }
 
-    // Ajoute un chat dans le level (seulement au level 3)
+    /**
+     * Ajoute un chat à la liste des chats du niveau.
+     *
+     * @param c chat à ajouter
+     */
     public void ajouterChat(Chat c){
         chats.add(c);
     }
 
+    /**
+     * Renvoie le numéro du niveau.
+     *
+     * @return numéro du niveau
+     */
     public int getNumero(){
         return numero;
     }
 
+    /**
+     * Renvoie la largeur de la carte.
+     *
+     * @return largeur en cases
+     */
     public int getWidth(){
         return width;
     }
 
+    /**
+     * Renvoie la hauteur de la carte.
+     *
+     * @return hauteur en cases
+     */
     public int getHeight(){
         return heigth;
     }
 
+    /**
+     * Renvoie la liste des chats du niveau.
+     *
+     * @return liste des chats
+     */
     public ArrayList<Chat> getChats(){
         return chats;
     }
 
-    // Renvoie le chat vivant sur la case (x, y), ou null s'il n'y en a pas
+    /**
+     * Recherche le chat vivant qui occupe une case donnée.
+     *
+     * @param x coordonnée horizontale de la case
+     * @param y coordonnée verticale de la case
+     * @return chat trouvé, ou {@code null} si aucun chat vivant n'est présent
+     */
     public Chat getChatEn(int x, int y){
         for (Chat c : chats) {
             if (c.estVivant() && c.getxPosition() == x && c.getyPosition() == y) {
@@ -50,29 +103,53 @@ public class Level {
         return null;
     }
 
-
-    // Fixe la case où la souris commence le level
+    /**
+     * Définit la case sur laquelle Jerry apparaît au début du niveau.
+     *
+     * @param x coordonnée horizontale de départ
+     * @param y coordonnée verticale de départ
+     */
     public void setDepart(int x, int y){
         this.departx = x;
         this.departy = y;
     }
 
-    // Ajoute un élément sur la carte
+    /**
+     * Ajoute un élément à la carte.
+     *
+     * @param e élément à ajouter
+     */
     public void ajouterElement(Element e){
         elements.add(e);
     }
 
-    // Retire un élément de la carte
+    /**
+     * Retire un élément de la carte.
+     *
+     * @param e élément à retirer
+     */
     public void removeElement(Element e){
         elements.remove(e);
     }
 
-    // Check si les coordonnées sont dans la carte
+    /**
+     * Vérifie que des coordonnées appartiennent aux limites de la carte.
+     *
+     * @param x coordonnée horizontale à vérifier
+     * @param y coordonnée verticale à vérifier
+     * @return {@code true} si la case est dans la carte, {@code false} sinon
+     */
     public boolean estDansLaCarte(int x, int y){
         return (x >= 0 && x < width && y >= 0 && y < heigth);
     }
 
-    // Renvoie l'élément sur la case (x, y), ou null si la case est vide
+    /**
+     * Recherche l'élément situé sur une case.
+     *
+     * @param x coordonnée horizontale de la case
+     * @param y coordonnée verticale de la case
+     * @return élément présent, ou {@code null} si la case ne contient aucun élément
+     */
     public Element getElement(int x, int y){
         for (Element e : elements) {
             if (e.getX() == x && e.getY() == y) {
@@ -82,7 +159,13 @@ public class Level {
         return null;
     }
 
-    // Place un élément sur une case vide choisie au hasard
+    /**
+     * Place un élément sur une case libre choisie aléatoirement.
+     * Le point de départ de Jerry et les cases déjà occupées sont évités.
+     *
+     * @param e élément à placer
+     * @param r générateur de nombres aléatoires
+     */
     public void placerAuHasard(Element e, Random r){
         int x = r.nextInt(width);
         int y = r.nextInt(heigth);
@@ -94,7 +177,13 @@ public class Level {
         ajouterElement(e);
     }
 
-    // Place un chat sur une case libre choisie au hasard dans le quart inférieur droit de la carte
+    /**
+     * Place un chat aléatoirement sur une case libre du quart inférieur droit
+     * de la carte.
+     *
+     * @param c chat à placer
+     * @param r générateur de nombres aléatoires
+     */
     public void placerChatAuHasard(Chat c, Random r){
         ArrayList<Position> libres = new ArrayList<>();
         for (int x = width / 2; x < width; x++) {
@@ -109,12 +198,21 @@ public class Level {
         chats.add(c);
     }
 
-    // Place la souris sur la case de départ du level
+    /**
+     * Place Jerry sur le point de départ défini pour ce niveau.
+     *
+     * @param s personnage à placer
+     */
     public void ajouterSouris(Souris s){
         s.setPosition(departx, departy);
     }
 
-    // Déclenche l'effet de l'élément sur lequel la souris vient d'arriver
+    /**
+     * Déclenche l'interaction avec l'élément présent sur la case de Jerry.
+     * Les clés, fromages et pièges sont retirés de la carte après interaction.
+     *
+     * @param s personnage qui interagit avec la case
+     */
     public void interagirAvec(Souris s){
         Element e = getElement(s.getxPosition(), s.getyPosition());
         if (e != null) {
@@ -125,7 +223,13 @@ public class Level {
         }
     }
 
-    // Vrai si la souris est sur une porte ouverte (le chat n'a pas besoin d'être vaincu)
+    /**
+     * Vérifie si le personnage se trouve sur une porte ouverte.
+     *
+     * @param s personnage dont on vérifie la position
+     * @return {@code true} si le personnage est sur une porte ouverte,
+     *         {@code false} sinon
+     */
     public boolean niveauTermine(Souris s){
         Element e = getElement(s.getxPosition(), s.getyPosition());
         if (e instanceof Porte) {
@@ -135,7 +239,13 @@ public class Level {
         return false;
     }
 
-    // Affiche la carte dans la console : S = souris, C = chat, . = case vide
+    /**
+     * Affiche la représentation textuelle de la carte dans la console.
+     * Les symboles utilisés représentent Jerry, les chats, les éléments
+     * et les cases vides.
+     *
+     * @param s personnage dont la position et les caractéristiques sont affichées
+     */
     public void afficher(Souris s){
         for (int y = 0; y < heigth; y++) {
             String ligne = "";
@@ -156,7 +266,13 @@ public class Level {
         System.out.println("Points de vie : " + s.getPointsDeVie() + "   Cles : " + s.getCles());
     }
 
-    // Construit les murs et la porte à partir d'un plan en texte
+    /**
+     * Construit les murs et la porte du niveau à partir d'un plan textuel.
+     * Le caractère {@code '#'} représente un mur et {@code 'P'} une porte.
+     *
+     * @param plan lignes décrivant la carte
+     * @param clesRequises nombre de clés nécessaires pour ouvrir la porte
+     */
     private void construireDepuisPlan(String[] plan, int clesRequises){
         for (int y = 0; y < plan.length; y++) {
             for (int x = 0; x < plan[y].length(); x++) {
@@ -170,7 +286,12 @@ public class Level {
         }
     }
 
-    // Level 1 : 3 clés au hasard
+    /**
+     * Crée le premier niveau avec trois clés placées aléatoirement.
+     *
+     * @param r générateur de nombres aléatoires
+     * @return niveau 1 construit et initialisé
+     */
     public static Level creerLevel1(Random r){
         String[] plan = {
             "##########",
@@ -193,8 +314,13 @@ public class Level {
         return l;
     }
 
-    
-    // Level 2 : 5 pièges et 3 fromages au hasard, la porte est ouverte
+    /**
+     * Crée le deuxième niveau avec cinq pièges, trois fromages et trois clés
+     * placés aléatoirement.
+     *
+     * @param r générateur de nombres aléatoires
+     * @return niveau 2 construit et initialisé
+     */
     public static Level creerLevel2(Random r){
         String[] plan = {
             "############",
@@ -227,8 +353,13 @@ public class Level {
     // public Combat lancerCombat(Souris s){
     //     return new Combat(s, chat);
     // }
-    
-    // Level 3 : le chat garde la dernière porte
+
+    /**
+     * Crée le troisième niveau, dans lequel un chat garde la porte.
+     *
+     * @param r générateur de nombres aléatoires
+     * @return niveau 3 construit et initialisé
+     */
     public static Level creerLevel3(Random r){
         String[] plan = {
             "################",
@@ -263,7 +394,13 @@ public class Level {
         return l;
     }
 
-    // Level 4 : le plus difficile, plus grand, 3 clés pour la porte, 2 chats plus coriaces
+    /**
+     * Crée le quatrième niveau, le plus grand et le plus difficile,
+     * avec deux chats, douze pièges, deux fromages et trois clés.
+     *
+     * @param r générateur de nombres aléatoires
+     * @return niveau 4 construit et initialisé
+     */
     public static Level creerLevel4(Random r){
         String[] plan = {
             "#################",
@@ -299,5 +436,4 @@ public class Level {
         }
         return l;
     }
-
 }
