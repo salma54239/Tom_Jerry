@@ -341,7 +341,7 @@ public class Level {
             l.placerAuHasard(new Piege(0, 0, 1), r);
         }
         for (int i = 0; i < 3; i++) {
-            l.placerAuHasard(new Fromage(0, 0, 1), r);
+            l.placerAuHasard(new Fromage(0, 0, 2), r);
         }
         for (int i = 0; i < 3; i++) {
             l.placerAuHasard(new Cle(0, 0), r);
@@ -386,7 +386,7 @@ public class Level {
             l.placerAuHasard(new Piege(0, 0, 1), r);
         }
         for (int i = 0; i < 4; i++) {
-            l.placerAuHasard(new Fromage(0, 0, 1), r);
+            l.placerAuHasard(new Fromage(0, 0, 2), r);
         }
         for (int i = 0; i < 3; i++) {
             l.placerAuHasard(new Cle(0, 0), r);
@@ -429,7 +429,7 @@ public class Level {
             l.placerAuHasard(new Piege(0, 0, 1), r);
         }
         for (int i = 0; i < 2; i++) {
-            l.placerAuHasard(new Fromage(0, 0, 1), r);
+            l.placerAuHasard(new Fromage(0, 0, 2), r);
         }
         for (int i = 0; i < 3; i++) {
             l.placerAuHasard(new Cle(0, 0), r);
