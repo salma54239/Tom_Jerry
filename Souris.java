@@ -39,11 +39,15 @@ public class Souris extends Personnage {
     }
 
     public void LoseLife() {
-        PointsDeVie -= 1;
+        if (PointsDeVie > 0) {
+            PointsDeVie -= 1;
+        }
     }
 
     public void GainLife() {
-        PointsDeVie += 1;
+        if (PointsDeVie < PointsDeVieMax) {
+            PointsDeVie += 1;
+        }
     }
 
     public String toString() {
