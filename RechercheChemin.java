@@ -6,10 +6,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 
+/**
+ * Recherche de chemin utilisée par les chats pour poursuivre Jerry.
+ * @author Tom
+ * @version 4.0
+ * @since 1.0
+ */
 public class RechercheChemin {
 
-    // Plus court chemin (BFS) entre deux cases du level en cours.
-    // Renvoie la liste des positions depart -> arrivee, ou une liste vide si aucun chemin.
+    /**
+     * Calcule le plus court chemin entre deux cases du niveau en cours
+     * grâce à un parcours en largeur (BFS). Les déplacements se font dans
+     * les quatre directions ; les murs et les portes sont infranchissables.
+     *
+     * @param labyrinthe jeu dont on utilise le niveau actuel
+     * @param depart case de départ
+     * @param arrivee case à atteindre
+     * @return liste des positions de {@code depart} à {@code arrivee} (inclus),
+     *         ou une liste vide si aucun chemin n'existe
+     */
     public static List<Position> trouverChemin(Labyrinthe labyrinthe, Position depart, Position arrivee) {
         Level level = labyrinthe.getLevelActuel();
 

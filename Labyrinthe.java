@@ -4,6 +4,9 @@ import java.util.Random;
 /**
  * Gère le déroulement du jeu : les niveaux, les déplacements de Jerry,
  * les interactions avec les éléments et les actions des chats.
+ * @author Salma / Jean
+ * @version 3.0
+ * @since 1.0
  */
 public class Labyrinthe {
 

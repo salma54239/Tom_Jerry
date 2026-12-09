@@ -1,10 +1,36 @@
+/**
+ * Personnage générique du jeu (souris ou chat) : il a un nom, des points de vie
+ * et une position sur la carte.
+ * @author Mohamed / Tom
+ * @version 3.0
+ * @since 1.0
+ */
 public abstract class Personnage {
+
+    /** Nom du personnage. */
     protected String Nom;
+
+    /** Points de vie maximum. */
     protected int PointsDeVieMax;
+
+    /** Coordonnée horizontale, en cases. */
     protected int xPosition;
+
+    /** Coordonnée verticale, en cases. */
     protected int yPosition;
+
+    /** Points de vie actuels. */
     protected int PointsDeVie;
 
+    /**
+     * Crée un personnage avec tous ses points de vie.
+     *
+     * @param p_nom nom du personnage (non vide)
+     * @param p_pointsDeVieMax points de vie maximum (positifs ou nuls)
+     * @param p_xPosition coordonnée horizontale initiale
+     * @param p_yPosition coordonnée verticale initiale
+     * @throws IllegalArgumentException si le nom est vide ou si les points de vie sont négatifs
+     */
     public Personnage(String p_nom, int p_pointsDeVieMax, int p_xPosition, int p_yPosition) {
 
         if (p_nom == null || p_nom.isEmpty()) {
@@ -22,17 +48,35 @@ public abstract class Personnage {
         this.yPosition = p_yPosition;
     }
 
+    /**
+     * Déplace le personnage de façon relative.
+     *
+     * @param p_dx variation horizontale
+     * @param p_dy variation verticale
+     */
     public void deplacer(int p_dx, int p_dy) {
         xPosition += p_dx;
         yPosition += p_dy;
     }
 
-    // Place le personnage sur une case (utilisé par Level.ajouterSouris)
+    /**
+     * Place le personnage sur une case donnée (utilisé par
+     * {@code Level.ajouterSouris}).
+     *
+     * @param p_x nouvelle coordonnée horizontale
+     * @param p_y nouvelle coordonnée verticale
+     */
     public void setPosition(int p_x, int p_y) {
         this.xPosition = p_x;
         this.yPosition = p_y;
     }
 
+    /**
+     * Retire des points de vie au personnage, sans descendre sous zéro.
+     * Une valeur négative ou nulle est ignorée.
+     *
+     * @param p_degats nombre de points de vie perdus
+     */
     public void subirDegats(int p_degats) {
         if (p_degats > 0) {
             PointsDeVie = PointsDeVie - p_degats;
@@ -43,6 +87,12 @@ public abstract class Personnage {
         }
     }
 
+    /**
+     * Rend des points de vie au personnage, sans dépasser son maximum.
+     * Un personnage mort ne peut pas être soigné.
+     *
+     * @param p_soin nombre de points de vie rendus
+     */
     public void soigner(int p_soin) {
         if (p_soin > 0 && estVivant()) {
             PointsDeVie = PointsDeVie + p_soin;
@@ -52,46 +102,93 @@ public abstract class Personnage {
         }
     }
 
+    /**
+     * Indique si le personnage est encore en vie.
+     *
+     * @return {@code true} s'il lui reste des points de vie
+     */
     public boolean estVivant() {
         return PointsDeVie > 0;
     }
 
-    // Par défaut ne fait rien : seule la classe Chat attaque vraiment
-    // (la Souris n'a pas besoin de la redéfinir)
+    /**
+     * Attaque une cible. Par défaut ne fait rien : seule la classe
+     * {@link Chat} attaque vraiment (la {@link Souris} n'a pas besoin de la redéfinir).
+     *
+     * @param cible personnage attaqué
+     */
     public void attaquer(Personnage cible) {
     }
 
+    /**
+     * Renvoie le nom du personnage.
+     *
+     * @return nom du personnage
+     */
     public String getNom() {
         return Nom;
     }
 
+    /**
+     * Renvoie les points de vie actuels.
+     *
+     * @return points de vie actuels
+     */
     public int getPointsDeVie() {
         return PointsDeVie;
     }
 
+    /**
+     * Renvoie les points de vie maximum.
+     *
+     * @return points de vie maximum
+     */
     public int getPointsDeVieMax() {
         return PointsDeVieMax;
     }
 
-    // Getters utilisés par Labyrinthe, Level et Main (x minuscule)
+    /**
+     * Renvoie la coordonnée horizontale (utilisé par Labyrinthe, Level et Main).
+     *
+     * @return coordonnée x, en cases
+     */
     public int getxPosition() {
         return xPosition;
     }
 
+    /**
+     * Renvoie la coordonnée verticale (utilisé par Labyrinthe, Level et Main).
+     *
+     * @return coordonnée y, en cases
+     */
     public int getyPosition() {
         return yPosition;
     }
 
-    // Variantes avec majuscule (utilisées dans Chat)
+    /**
+     * Variante de {@link #getxPosition()} avec majuscule (utilisée dans Chat).
+     *
+     * @return coordonnée x, en cases
+     */
     public int getXPosition() {
         return xPosition;
     }
 
+    /**
+     * Variante de {@link #getyPosition()} avec majuscule (utilisée dans Chat).
+     *
+     * @return coordonnée y, en cases
+     */
     public int getYPosition() {
         return yPosition;
     }
 
-    // Setters
+    /**
+     * Modifie le nom du personnage.
+     *
+     * @param nom nouveau nom (non vide)
+     * @throws IllegalArgumentException si le nom est vide
+     */
     public void setNom(String nom) {
         if (nom == null || nom.isEmpty()) {
             throw new IllegalArgumentException("Nom invalide.");
@@ -99,6 +196,12 @@ public abstract class Personnage {
         this.Nom = nom;
     }
 
+    /**
+     * Modifie les points de vie actuels.
+     *
+     * @param pointsDeVie nouveaux points de vie (positifs ou nuls)
+     * @throws IllegalArgumentException si la valeur est négative
+     */
     public void setPointsDeVie(int pointsDeVie) {
         if (pointsDeVie < 0) {
             throw new IllegalArgumentException("Points de vie invalides.");
@@ -106,10 +209,20 @@ public abstract class Personnage {
         this.PointsDeVie = pointsDeVie;
     }
 
+    /**
+     * Modifie la coordonnée horizontale.
+     *
+     * @param xPosition nouvelle coordonnée x
+     */
     public void setXPosition(int xPosition) {
         this.xPosition = xPosition;
     }
 
+    /**
+     * Modifie la coordonnée verticale.
+     *
+     * @param yPosition nouvelle coordonnée y
+     */
     public void setYPosition(int yPosition) {
         this.yPosition = yPosition;
     }

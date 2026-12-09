@@ -12,6 +12,9 @@ import javax.swing.JPanel;
  * Vue graphique du jeu « Jerry et le Labyrinthe ».
  * Cette classe affiche le niveau courant et permet au joueur de déplacer Jerry
  * à l'aide des flèches directionnelles ou des touches ZQSD/WASD.
+ * @author Salma / Jean
+ * @version 2.0
+ * @since 1.0
  */
 public class Main extends JPanel {
 

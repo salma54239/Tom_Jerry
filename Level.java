@@ -5,6 +5,9 @@ import java.util.Random;
  * Représente un niveau du labyrinthe.
  * Un niveau contient une carte, des éléments (murs, portes, clés, pièges,
  * fromages) et éventuellement des chats.
+ * @author Salma / Jean
+ * @version 4.0
+ * @since 1.0
  */
 public class Level {
 
