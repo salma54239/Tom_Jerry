@@ -17,6 +17,7 @@ public abstract class Element {
     /**
      * Crée un élément à une position donnée.
      *
+     * <p>Auteur : Georges
      * @param x coordonnée horizontale
      * @param y coordonnée verticale
      */
@@ -28,6 +29,7 @@ public abstract class Element {
     /**
      * Renvoie la coordonnée horizontale de l'élément.
      *
+     * <p>Auteur : Djamel
      * @return coordonnée x, en cases
      */
     public int getX() {
@@ -37,6 +39,7 @@ public abstract class Element {
     /**
      * Renvoie la coordonnée verticale de l'élément.
      *
+     * <p>Auteur : Georges
      * @return coordonnée y, en cases
      */
     public int getY() {
@@ -46,6 +49,7 @@ public abstract class Element {
     /**
      * Change la position de l'élément.
      *
+     * <p>Auteur : Djamel
      * @param x nouvelle coordonnée horizontale
      * @param y nouvelle coordonnée verticale
      */
@@ -58,6 +62,7 @@ public abstract class Element {
      * Indique si la souris peut marcher sur cette case.
      * Par défaut, toutes les cases sont traversables.
      *
+     * <p>Auteur : Georges
      * @param souris personnage qui souhaite traverser la case
      * @return {@code true} si la case est traversable, {@code false} sinon
      */
@@ -68,6 +73,7 @@ public abstract class Element {
     /**
      * Applique l'effet de l'élément sur la souris lorsqu'elle se trouve sur sa case.
      *
+     * <p>Auteur : Djamel
      * @param souris personnage qui interagit avec l'élément
      */
     public abstract void interagir(Souris souris);
@@ -75,6 +81,7 @@ public abstract class Element {
     /**
      * Renvoie le caractère utilisé pour afficher l'élément en mode texte.
      *
+     * <p>Auteur : Georges
      * @return symbole de l'élément
      */
     public abstract char getSymbole();

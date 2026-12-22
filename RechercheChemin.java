@@ -19,6 +19,7 @@ public class RechercheChemin {
      * grâce à un parcours en largeur (BFS). Les déplacements se font dans
      * les quatre directions ; les murs et les portes sont infranchissables.
      *
+     * <p>Auteur : Tom
      * @param labyrinthe jeu dont on utilise le niveau actuel
      * @param depart case de départ
      * @param arrivee case à atteindre

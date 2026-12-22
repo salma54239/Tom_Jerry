@@ -2,6 +2,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests unitaires de la classe {@link Piege}.
+ * @author Djamel
+ */
 public class PiegeTest {
 
     private Souris jerry;

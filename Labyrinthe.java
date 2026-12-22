@@ -26,6 +26,7 @@ public class Labyrinthe {
      * Construit une nouvelle partie composée de quatre niveaux et place
      * Jerry au point de départ du premier niveau.
      *
+     * <p>Auteur : Salma
      * @param random générateur de nombres aléatoires utilisé pour créer les niveaux
      */
     public Labyrinthe(Random random){
@@ -42,6 +43,7 @@ public class Labyrinthe {
     /**
      * Renvoie le niveau actuellement joué.
      *
+     * <p>Auteur : Jean
      * @return niveau correspondant à l'indice courant
      */
     public Level getLevelActuel(){
@@ -51,6 +53,7 @@ public class Labyrinthe {
     /**
      * Calcule la largeur maximale parmi tous les niveaux.
      *
+     * <p>Auteur : Salma
      * @return largeur maximale, exprimée en cases
      */
     public int getLargeurMax(){
@@ -64,6 +67,7 @@ public class Labyrinthe {
     /**
      * Calcule la hauteur maximale parmi tous les niveaux.
      *
+     * <p>Auteur : Jean
      * @return hauteur maximale, exprimée en cases
      */
     public int getHauteurMax(){
@@ -77,6 +81,7 @@ public class Labyrinthe {
     /**
      * Renvoie le personnage contrôlé par le joueur.
      *
+     * <p>Auteur : Salma
      * @return instance de Jerry
      */
     public Souris getSouris(){
@@ -89,6 +94,7 @@ public class Labyrinthe {
      * interagir Jerry avec une case. Si Jerry ne termine pas le niveau,
      * les chats vivants jouent ensuite leur tour.
      *
+     * <p>Auteur : Jean
      * @param dx variation horizontale de la position (-1, 0 ou 1)
      * @param dy variation verticale de la position (-1, 0 ou 1)
      * @return chaîne vide si aucune information particulière n'est à afficher,
@@ -159,6 +165,7 @@ public class Labyrinthe {
     /**
      * Vérifie si un autre chat vivant occupe la même case que le chat indiqué.
      *
+     * <p>Auteur : Salma
      * @param level niveau dans lequel effectuer la vérification
      * @param chat chat dont on vérifie la position
      * @return {@code true} si un autre chat vivant partage sa case,
@@ -178,6 +185,8 @@ public class Labyrinthe {
     /**
      * Passe au niveau suivant lorsqu'il en reste un et replace Jerry
      * sur le point de départ de ce nouveau niveau.
+     *
+     * <p>Auteur : Jean
      */
     public void levelSuivant(){
         if (actuellevel < niveaux.size() - 1) {
@@ -190,6 +199,7 @@ public class Labyrinthe {
     /**
      * Vérifie si Jerry a terminé le dernier niveau.
      *
+     * <p>Auteur : Salma
      * @return {@code true} si le dernier niveau est terminé, {@code false} sinon
      */
     public boolean estGagne(){
@@ -199,6 +209,7 @@ public class Labyrinthe {
     /**
      * Vérifie si Jerry est encore en vie.
      *
+     * <p>Auteur : Jean
      * @return {@code true} si Jerry n'a plus de points de vie, {@code false} sinon
      */
     public boolean estPerdu(){

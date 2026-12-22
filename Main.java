@@ -30,6 +30,7 @@ public class Main extends JPanel {
     /**
      * Crée la fenêtre de jeu et associe les commandes clavier au déplacement.
      *
+     * <p>Auteur : Salma
      * @param jeu instance du labyrinthe à afficher et à contrôler
      */
     public Main(Labyrinthe jeu){
@@ -38,6 +39,13 @@ public class Main extends JPanel {
         setFocusable(true);
 
         addKeyListener(new KeyAdapter() {
+            /**
+             * Déplace Jerry selon la touche enfoncée.
+             *
+             * <p>Auteur : Jean
+             *
+             * @param ev événement clavier reçu
+             */
             @Override
             public void keyPressed(KeyEvent ev){
                 int touche = ev.getKeyCode();
@@ -53,6 +61,7 @@ public class Main extends JPanel {
      * Fait jouer un tour, actualise le message d'information puis demande
      * le rafraîchissement de l'affichage.
      *
+     * <p>Auteur : Jean
      * @param dx déplacement horizontal (-1 à gauche, 1 à droite, 0 sinon)
      * @param dy déplacement vertical (-1 vers le haut, 1 vers le bas, 0 sinon)
      */
@@ -83,6 +92,7 @@ public class Main extends JPanel {
      * Dessine le niveau courant, ses éléments, les chats, Jerry et les
      * informations de progression.
      *
+     * <p>Auteur : Salma
      * @param g contexte graphique utilisé pour dessiner le panneau
      */
     @Override
@@ -141,6 +151,7 @@ public class Main extends JPanel {
     /**
      * Point d'entrée du programme : initialise le jeu et crée sa fenêtre.
      *
+     * <p>Auteur : Jean
      * @param args arguments de la ligne de commande (non utilisés)
      */
     public static void main(String[] args){

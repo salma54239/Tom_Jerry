@@ -10,6 +10,7 @@ public class Cle extends Element {
     /**
      * Crée une clé à une position donnée.
      *
+     * <p>Auteur : Djamel
      * @param x coordonnée horizontale
      * @param y coordonnée verticale
      */
@@ -20,6 +21,7 @@ public class Cle extends Element {
     /**
      * La souris ramasse la clé : son nombre de clés augmente de un.
      *
+     * <p>Auteur : Georges
      * @param souris personnage qui ramasse la clé
      */
     @Override
@@ -30,6 +32,7 @@ public class Cle extends Element {
     /**
      * Renvoie le symbole de la clé.
      *
+     * <p>Auteur : Djamel
      * @return {@code 'K'}
      */
     @Override

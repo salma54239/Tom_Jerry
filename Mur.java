@@ -9,6 +9,7 @@ public class Mur extends Element {
     /**
      * Crée un mur à une position donnée.
      *
+     * <p>Auteur : Georges
      * @param x coordonnée horizontale
      * @param y coordonnée verticale
      */
@@ -19,6 +20,7 @@ public class Mur extends Element {
     /**
      * Ne fait rien : on ne peut jamais se trouver sur un mur.
      *
+     * <p>Auteur : Djamel
      * @param souris personnage concerné (non utilisé)
      */
     @Override
@@ -28,6 +30,7 @@ public class Mur extends Element {
     /**
      * Renvoie le symbole du mur.
      *
+     * <p>Auteur : Georges
      * @return {@code '#'}
      */
     @Override
@@ -38,6 +41,7 @@ public class Mur extends Element {
     /**
      * Un mur n'est jamais traversable.
      *
+     * <p>Auteur : Djamel
      * @param souris personnage qui tente de passer (non utilisé)
      * @return toujours {@code false}
      */

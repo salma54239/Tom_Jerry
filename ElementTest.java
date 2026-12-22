@@ -1,6 +1,10 @@
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests unitaires de la classe {@link Element}.
+ * @author Djamel
+ */
 public class ElementTest {
 // testPositionInitiale() : vérifie que getX() et getY() renvoient bien les coordonnées passées au constructeur.
     @Test

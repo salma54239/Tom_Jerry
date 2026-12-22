@@ -16,6 +16,8 @@ import org.junit.jupiter.api.Test;
  * #...#....#
  * #.#####..P
  * ##########
+ *
+ * @author Tom
  */
 public class RechercheCheminTest {
 

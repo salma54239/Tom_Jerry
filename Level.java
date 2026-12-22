@@ -35,6 +35,7 @@ public class Level {
     /**
      * Crée un niveau de dimensions données.
      *
+     * <p>Auteur : Jean
      * @param num numéro attribué au niveau
      * @param lar largeur de la carte, en cases
      * @param lon hauteur de la carte, en cases
@@ -48,6 +49,7 @@ public class Level {
     /**
      * Ajoute un chat à la liste des chats du niveau.
      *
+     * <p>Auteur : Salma
      * @param c chat à ajouter
      */
     public void ajouterChat(Chat c){
@@ -57,6 +59,7 @@ public class Level {
     /**
      * Renvoie le numéro du niveau.
      *
+     * <p>Auteur : Jean
      * @return numéro du niveau
      */
     public int getNumero(){
@@ -66,6 +69,7 @@ public class Level {
     /**
      * Renvoie la largeur de la carte.
      *
+     * <p>Auteur : Salma
      * @return largeur en cases
      */
     public int getWidth(){
@@ -75,6 +79,7 @@ public class Level {
     /**
      * Renvoie la hauteur de la carte.
      *
+     * <p>Auteur : Jean
      * @return hauteur en cases
      */
     public int getHeight(){
@@ -84,6 +89,7 @@ public class Level {
     /**
      * Renvoie la liste des chats du niveau.
      *
+     * <p>Auteur : Salma
      * @return liste des chats
      */
     public ArrayList<Chat> getChats(){
@@ -93,6 +99,7 @@ public class Level {
     /**
      * Recherche le chat vivant qui occupe une case donnée.
      *
+     * <p>Auteur : Jean
      * @param x coordonnée horizontale de la case
      * @param y coordonnée verticale de la case
      * @return chat trouvé, ou {@code null} si aucun chat vivant n'est présent
@@ -109,6 +116,7 @@ public class Level {
     /**
      * Définit la case sur laquelle Jerry apparaît au début du niveau.
      *
+     * <p>Auteur : Salma
      * @param x coordonnée horizontale de départ
      * @param y coordonnée verticale de départ
      */
@@ -120,6 +128,7 @@ public class Level {
     /**
      * Ajoute un élément à la carte.
      *
+     * <p>Auteur : Jean
      * @param e élément à ajouter
      */
     public void ajouterElement(Element e){
@@ -129,6 +138,7 @@ public class Level {
     /**
      * Retire un élément de la carte.
      *
+     * <p>Auteur : Salma
      * @param e élément à retirer
      */
     public void removeElement(Element e){
@@ -138,6 +148,7 @@ public class Level {
     /**
      * Vérifie que des coordonnées appartiennent aux limites de la carte.
      *
+     * <p>Auteur : Jean
      * @param x coordonnée horizontale à vérifier
      * @param y coordonnée verticale à vérifier
      * @return {@code true} si la case est dans la carte, {@code false} sinon
@@ -149,6 +160,7 @@ public class Level {
     /**
      * Recherche l'élément situé sur une case.
      *
+     * <p>Auteur : Salma
      * @param x coordonnée horizontale de la case
      * @param y coordonnée verticale de la case
      * @return élément présent, ou {@code null} si la case ne contient aucun élément
@@ -166,6 +178,7 @@ public class Level {
      * Place un élément sur une case libre choisie aléatoirement.
      * Le point de départ de Jerry et les cases déjà occupées sont évités.
      *
+     * <p>Auteur : Jean
      * @param e élément à placer
      * @param r générateur de nombres aléatoires
      */
@@ -184,6 +197,7 @@ public class Level {
      * Place un chat aléatoirement sur une case libre du quart inférieur droit
      * de la carte.
      *
+     * <p>Auteur : Salma
      * @param c chat à placer
      * @param r générateur de nombres aléatoires
      */
@@ -204,6 +218,7 @@ public class Level {
     /**
      * Place Jerry sur le point de départ défini pour ce niveau.
      *
+     * <p>Auteur : Jean
      * @param s personnage à placer
      */
     public void ajouterSouris(Souris s){
@@ -214,6 +229,7 @@ public class Level {
      * Déclenche l'interaction avec l'élément présent sur la case de Jerry.
      * Les clés, fromages et pièges sont retirés de la carte après interaction.
      *
+     * <p>Auteur : Salma
      * @param s personnage qui interagit avec la case
      */
     public void interagirAvec(Souris s){
@@ -229,6 +245,7 @@ public class Level {
     /**
      * Vérifie si le personnage se trouve sur une porte ouverte.
      *
+     * <p>Auteur : Jean
      * @param s personnage dont on vérifie la position
      * @return {@code true} si le personnage est sur une porte ouverte,
      *         {@code false} sinon
@@ -247,6 +264,7 @@ public class Level {
      * Les symboles utilisés représentent Jerry, les chats, les éléments
      * et les cases vides.
      *
+     * <p>Auteur : Salma
      * @param s personnage dont la position et les caractéristiques sont affichées
      */
     public void afficher(Souris s){
@@ -273,6 +291,7 @@ public class Level {
      * Construit les murs et la porte du niveau à partir d'un plan textuel.
      * Le caractère {@code '#'} représente un mur et {@code 'P'} une porte.
      *
+     * <p>Auteur : Jean
      * @param plan lignes décrivant la carte
      * @param clesRequises nombre de clés nécessaires pour ouvrir la porte
      */
@@ -292,6 +311,7 @@ public class Level {
     /**
      * Crée le premier niveau avec trois clés placées aléatoirement.
      *
+     * <p>Auteur : Salma
      * @param r générateur de nombres aléatoires
      * @return niveau 1 construit et initialisé
      */
@@ -321,6 +341,7 @@ public class Level {
      * Crée le deuxième niveau avec cinq pièges, trois fromages et trois clés
      * placés aléatoirement.
      *
+     * <p>Auteur : Jean
      * @param r générateur de nombres aléatoires
      * @return niveau 2 construit et initialisé
      */
@@ -360,6 +381,7 @@ public class Level {
     /**
      * Crée le troisième niveau, dans lequel un chat garde la porte.
      *
+     * <p>Auteur : Salma
      * @param r générateur de nombres aléatoires
      * @return niveau 3 construit et initialisé
      */
@@ -401,6 +423,7 @@ public class Level {
      * Crée le quatrième niveau, le plus grand et le plus difficile,
      * avec deux chats, douze pièges, deux fromages et trois clés.
      *
+     * <p>Auteur : Jean
      * @param r générateur de nombres aléatoires
      * @return niveau 4 construit et initialisé
      */

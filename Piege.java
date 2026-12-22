@@ -12,6 +12,7 @@ public class Piege extends Element {
     /**
      * Crée un piège à une position donnée.
      *
+     * <p>Auteur : Georges
      * @param x coordonnée horizontale
      * @param y coordonnée verticale
      * @param degats nombre de points de vie retirés à la souris
@@ -25,6 +26,7 @@ public class Piege extends Element {
      * La souris perd autant de points de vie que les dégâts du piège
      * (sans descendre sous zéro).
      *
+     * <p>Auteur : Djamel
      * @param souris personnage qui subit le piège
      */
     @Override
@@ -37,6 +39,7 @@ public class Piege extends Element {
     /**
      * Renvoie le symbole du piège.
      *
+     * <p>Auteur : Georges
      * @return {@code 'X'}
      */
     @Override

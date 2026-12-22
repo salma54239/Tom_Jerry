@@ -13,6 +13,7 @@ public class Souris extends Personnage {
     /**
      * Crée une souris.
      *
+     * <p>Auteur : Mohamed
      * @param p_nom nom de la souris
      * @param p_pointsDeVie points de vie maximum (et initiaux)
      * @param p_xPosition coordonnée horizontale initiale
@@ -27,6 +28,7 @@ public class Souris extends Personnage {
     /**
      * Renvoie le nombre de clés possédées.
      *
+     * <p>Auteur : Mohamed
      * @return nombre de clés
      */
     public int getNombreclé() {
@@ -36,6 +38,7 @@ public class Souris extends Personnage {
     /**
      * Modifie le nombre de clés possédées.
      *
+     * <p>Auteur : Mohamed
      * @param p_nombreclé nouveau nombre de clés
      */
     public void setNombreclé(int p_nombreclé) {
@@ -44,6 +47,8 @@ public class Souris extends Personnage {
 
     /**
      * Avance d'une case vers les x croissants.
+     *
+     * <p>Auteur : Tom
      */
     public void MouvementAvant() {
         xPosition += 1;
@@ -51,6 +56,8 @@ public class Souris extends Personnage {
 
     /**
      * Recule d'une case vers les x décroissants.
+     *
+     * <p>Auteur : Tom
      */
     public void MouvementArriere() {
         xPosition -= 1;
@@ -58,6 +65,8 @@ public class Souris extends Personnage {
 
     /**
      * Se déplace d'une case vers les y décroissants.
+     *
+     * <p>Auteur : Tom
      */
     public void MouvementGauche() {
         yPosition -= 1;
@@ -65,6 +74,8 @@ public class Souris extends Personnage {
 
     /**
      * Se déplace d'une case vers les y croissants.
+     *
+     * <p>Auteur : Tom
      */
     public void MouvementDroite() {
         yPosition += 1;
@@ -72,6 +83,8 @@ public class Souris extends Personnage {
 
     /**
      * Ramasse une clé : le nombre de clés augmente de un.
+     *
+     * <p>Auteur : Mohamed
      */
     public void GrabKey() {
         nombreclé += 1;
@@ -79,6 +92,8 @@ public class Souris extends Personnage {
 
     /**
      * Perd une clé : le nombre de clés diminue de un.
+     *
+     * <p>Auteur : Mohamed
      */
     public void LoseKey() {
         nombreclé -= 1;
@@ -86,6 +101,8 @@ public class Souris extends Personnage {
 
     /**
      * Perd un point de vie, sans descendre sous zéro.
+     *
+     * <p>Auteur : Mohamed
      */
     public void LoseLife() {
         if (PointsDeVie > 0) {
@@ -95,6 +112,8 @@ public class Souris extends Personnage {
 
     /**
      * Gagne un point de vie, sans dépasser le maximum.
+     *
+     * <p>Auteur : Mohamed
      */
     public void GainLife() {
         if (PointsDeVie < PointsDeVieMax) {
@@ -105,6 +124,7 @@ public class Souris extends Personnage {
     /**
      * Renvoie une description textuelle de la souris (nom, vie, position, clés).
      *
+     * <p>Auteur : Tom
      * @return représentation textuelle de la souris
      */
     public String toString() {
@@ -120,6 +140,7 @@ public class Souris extends Personnage {
     /**
      * Renvoie le nombre de clés possédées (même valeur que {@link #getNombreclé()}).
      *
+     * <p>Auteur : Mohamed
      * @return nombre de clés
      */
     public int getCles() {

@@ -2,6 +2,8 @@ import java.util.Random;
 
 /**
  * Outils partagés par les classes de test (ce n'est pas une classe de test).
+ *
+ * @author Djamel
  */
 public class OutilsTest {
 

@@ -29,6 +29,7 @@ public class Chat extends Personnage {
     /**
      * Crée un chat.
      *
+     * <p>Auteur : Mohamed
      * @param p_nom nom du chat
      * @param p_pointsDeVieMax points de vie maximum (et initiaux)
      * @param p_xPosition coordonnée horizontale initiale
@@ -44,6 +45,7 @@ public class Chat extends Personnage {
     /**
      * Crée un chat de force 1 (constructeur utilisé par {@code Level.creerLevel3}).
      *
+     * <p>Auteur : Mohamed
      * @param p_nom nom du chat
      * @param p_pointsDeVieMax points de vie maximum (et initiaux)
      * @param p_xPosition coordonnée horizontale initiale
@@ -56,6 +58,7 @@ public class Chat extends Personnage {
     /**
      * Remplace le générateur aléatoire (utile pour les tests avec une graine fixe).
      *
+     * <p>Auteur : Tom
      * @param p_random générateur à utiliser
      */
     public void setRandom(Random p_random) {
@@ -66,6 +69,7 @@ public class Chat extends Personnage {
      * Attaque une souris vivante : elle subit les dégâts égaux à la force
      * du chat, puis le chat se fatigue. Les autres cibles sont ignorées.
      *
+     * <p>Auteur : Mohamed
      * @param p_personnage cible de l'attaque (seule une {@link Souris} est affectée)
      */
     @Override
@@ -82,6 +86,7 @@ public class Chat extends Personnage {
     /**
      * Attaque la souris (nom utilisé par {@code Labyrinthe.jouerTour}).
      *
+     * <p>Auteur : Mohamed
      * @param souris souris attaquée
      */
     public void Attaque(Souris souris) {
@@ -91,6 +96,7 @@ public class Chat extends Personnage {
     /**
      * Renvoie la force du chat.
      *
+     * <p>Auteur : Mohamed
      * @return dégâts infligés par attaque
      */
     public int getForce() {
@@ -100,6 +106,7 @@ public class Chat extends Personnage {
     /**
      * Modifie la force du chat.
      *
+     * <p>Auteur : Mohamed
      * @param p_force nouveaux dégâts par attaque
      */
     public void setForce(int p_force) {
@@ -109,6 +116,7 @@ public class Chat extends Personnage {
     /**
      * Met le chat en état de fatigue : il se reposera au prochain tour.
      *
+     * <p>Auteur : Tom
      * @return {@code true} (nouvel état de fatigue)
      */
     public boolean Fatigue() {
@@ -119,6 +127,7 @@ public class Chat extends Personnage {
     /**
      * Fait cesser la fatigue du chat.
      *
+     * <p>Auteur : Tom
      * @return {@code false} (nouvel état de fatigue)
      */
     public boolean Repos() {
@@ -129,6 +138,7 @@ public class Chat extends Personnage {
     /**
      * Indique si le chat est fatigué.
      *
+     * <p>Auteur : Tom
      * @return {@code true} si le chat se repose
      */
     public boolean estFatigue() {
@@ -142,6 +152,7 @@ public class Chat extends Personnage {
      * et son tour s'arrête ; après une attaque il se repose un tour.
      * Rien ne se passe si le chat est mort ou s'il n'existe aucun chemin.
      *
+     * <p>Auteur : Tom
      * @param souris souris poursuivie
      * @param labyrinthe jeu dont le niveau actuel sert à chercher le chemin
      */

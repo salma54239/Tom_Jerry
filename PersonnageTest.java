@@ -2,7 +2,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/** Teste la classe abstraite Personnage au travers de Souris. */
+/**
+ * Teste la classe abstraite Personnage au travers de Souris.
+ * @author Mohamed
+ */
 public class PersonnageTest {
 
     private Souris jerry;

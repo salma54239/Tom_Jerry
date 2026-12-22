@@ -7,6 +7,10 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests unitaires de la classe {@link Level}.
+ * @author Jean
+ */
 public class LevelTest {
 
     private Level level;

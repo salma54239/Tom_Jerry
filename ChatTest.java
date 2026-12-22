@@ -3,6 +3,10 @@ import java.util.Random;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests unitaires de la classe {@link Chat}.
+ * @author Tom
+ */
 public class ChatTest {
 
     private Labyrinthe jeu;

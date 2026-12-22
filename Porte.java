@@ -16,6 +16,7 @@ public class Porte extends Element {
     /**
      * Crée une porte fermée à une position donnée.
      *
+     * <p>Auteur : Georges
      * @param x coordonnée horizontale
      * @param y coordonnée verticale
      * @param clesRequises nombre de clés nécessaires pour l'ouvrir
@@ -28,6 +29,8 @@ public class Porte extends Element {
 
     /**
      * Ouvre la porte.
+     *
+     * <p>Auteur : Djamel
      */
     public void ouvrir() {
         ouverte = true;
@@ -36,6 +39,7 @@ public class Porte extends Element {
     /**
      * Indique si la porte est ouverte.
      *
+     * <p>Auteur : Georges
      * @return {@code true} si la porte est ouverte, {@code false} sinon
      */
     public boolean estOuverte() {
@@ -46,6 +50,7 @@ public class Porte extends Element {
      * Indique si la souris peut passer. Si la porte est fermée mais que
      * la souris a assez de clés, la porte s'ouvre.
      *
+     * <p>Auteur : Djamel
      * @param souris personnage qui tente de franchir la porte
      * @return {@code true} si la porte est ouverte (ou vient de s'ouvrir),
      *         {@code false} si les clés sont insuffisantes
@@ -68,6 +73,7 @@ public class Porte extends Element {
     /**
      * Tente d'ouvrir la porte avec les clés de la souris.
      *
+     * <p>Auteur : Georges
      * @param souris personnage qui se trouve sur la porte
      */
     @Override
@@ -78,6 +84,7 @@ public class Porte extends Element {
     /**
      * Renvoie le symbole de la porte.
      *
+     * <p>Auteur : Djamel
      * @return {@code 'D'}
      */
     @Override

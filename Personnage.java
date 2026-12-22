@@ -25,6 +25,7 @@ public abstract class Personnage {
     /**
      * Crée un personnage avec tous ses points de vie.
      *
+     * <p>Auteur : Mohamed
      * @param p_nom nom du personnage (non vide)
      * @param p_pointsDeVieMax points de vie maximum (positifs ou nuls)
      * @param p_xPosition coordonnée horizontale initiale
@@ -51,6 +52,7 @@ public abstract class Personnage {
     /**
      * Déplace le personnage de façon relative.
      *
+     * <p>Auteur : Tom
      * @param p_dx variation horizontale
      * @param p_dy variation verticale
      */
@@ -63,6 +65,7 @@ public abstract class Personnage {
      * Place le personnage sur une case donnée (utilisé par
      * {@code Level.ajouterSouris}).
      *
+     * <p>Auteur : Tom
      * @param p_x nouvelle coordonnée horizontale
      * @param p_y nouvelle coordonnée verticale
      */
@@ -75,6 +78,7 @@ public abstract class Personnage {
      * Retire des points de vie au personnage, sans descendre sous zéro.
      * Une valeur négative ou nulle est ignorée.
      *
+     * <p>Auteur : Mohamed
      * @param p_degats nombre de points de vie perdus
      */
     public void subirDegats(int p_degats) {
@@ -91,6 +95,7 @@ public abstract class Personnage {
      * Rend des points de vie au personnage, sans dépasser son maximum.
      * Un personnage mort ne peut pas être soigné.
      *
+     * <p>Auteur : Mohamed
      * @param p_soin nombre de points de vie rendus
      */
     public void soigner(int p_soin) {
@@ -105,6 +110,7 @@ public abstract class Personnage {
     /**
      * Indique si le personnage est encore en vie.
      *
+     * <p>Auteur : Mohamed
      * @return {@code true} s'il lui reste des points de vie
      */
     public boolean estVivant() {
@@ -115,6 +121,7 @@ public abstract class Personnage {
      * Attaque une cible. Par défaut ne fait rien : seule la classe
      * {@link Chat} attaque vraiment (la {@link Souris} n'a pas besoin de la redéfinir).
      *
+     * <p>Auteur : Mohamed
      * @param cible personnage attaqué
      */
     public void attaquer(Personnage cible) {
@@ -123,6 +130,7 @@ public abstract class Personnage {
     /**
      * Renvoie le nom du personnage.
      *
+     * <p>Auteur : Mohamed
      * @return nom du personnage
      */
     public String getNom() {
@@ -132,6 +140,7 @@ public abstract class Personnage {
     /**
      * Renvoie les points de vie actuels.
      *
+     * <p>Auteur : Mohamed
      * @return points de vie actuels
      */
     public int getPointsDeVie() {
@@ -141,6 +150,7 @@ public abstract class Personnage {
     /**
      * Renvoie les points de vie maximum.
      *
+     * <p>Auteur : Mohamed
      * @return points de vie maximum
      */
     public int getPointsDeVieMax() {
@@ -150,6 +160,7 @@ public abstract class Personnage {
     /**
      * Renvoie la coordonnée horizontale (utilisé par Labyrinthe, Level et Main).
      *
+     * <p>Auteur : Tom
      * @return coordonnée x, en cases
      */
     public int getxPosition() {
@@ -159,6 +170,7 @@ public abstract class Personnage {
     /**
      * Renvoie la coordonnée verticale (utilisé par Labyrinthe, Level et Main).
      *
+     * <p>Auteur : Tom
      * @return coordonnée y, en cases
      */
     public int getyPosition() {
@@ -168,6 +180,7 @@ public abstract class Personnage {
     /**
      * Variante de {@link #getxPosition()} avec majuscule (utilisée dans Chat).
      *
+     * <p>Auteur : Tom
      * @return coordonnée x, en cases
      */
     public int getXPosition() {
@@ -177,6 +190,7 @@ public abstract class Personnage {
     /**
      * Variante de {@link #getyPosition()} avec majuscule (utilisée dans Chat).
      *
+     * <p>Auteur : Tom
      * @return coordonnée y, en cases
      */
     public int getYPosition() {
@@ -186,6 +200,7 @@ public abstract class Personnage {
     /**
      * Modifie le nom du personnage.
      *
+     * <p>Auteur : Mohamed
      * @param nom nouveau nom (non vide)
      * @throws IllegalArgumentException si le nom est vide
      */
@@ -199,6 +214,7 @@ public abstract class Personnage {
     /**
      * Modifie les points de vie actuels.
      *
+     * <p>Auteur : Mohamed
      * @param pointsDeVie nouveaux points de vie (positifs ou nuls)
      * @throws IllegalArgumentException si la valeur est négative
      */
@@ -212,6 +228,7 @@ public abstract class Personnage {
     /**
      * Modifie la coordonnée horizontale.
      *
+     * <p>Auteur : Tom
      * @param xPosition nouvelle coordonnée x
      */
     public void setXPosition(int xPosition) {
@@ -221,6 +238,7 @@ public abstract class Personnage {
     /**
      * Modifie la coordonnée verticale.
      *
+     * <p>Auteur : Tom
      * @param yPosition nouvelle coordonnée y
      */
     public void setYPosition(int yPosition) {

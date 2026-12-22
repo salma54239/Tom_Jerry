@@ -5,6 +5,10 @@ import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests unitaires de la classe {@link Position}.
+ * @author Tom
+ */
 public class PositionTest {
 
     // testCoordonnees() : vérifie que x et y contiennent les valeurs du constructeur (y compris négatives ou nulles)

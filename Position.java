@@ -16,6 +16,7 @@ public class Position {
     /**
      * Crée une position.
      *
+     * <p>Auteur : Tom
      * @param x coordonnée horizontale
      * @param y coordonnée verticale
      */
@@ -28,6 +29,7 @@ public class Position {
      * Compare cette position à un autre objet : deux positions sont égales
      * si elles ont les mêmes coordonnées.
      *
+     * <p>Auteur : Tom
      * @param obj objet à comparer
      * @return {@code true} si {@code obj} est une position de mêmes coordonnées
      */
@@ -50,6 +52,7 @@ public class Position {
     /**
      * Calcule un code de hachage cohérent avec {@link #equals(Object)}.
      *
+     * <p>Auteur : Tom
      * @return code de hachage de la position
      */
     @Override
@@ -60,6 +63,7 @@ public class Position {
     /**
      * Renvoie la position sous la forme {@code (x, y)}.
      *
+     * <p>Auteur : Tom
      * @return représentation textuelle de la position
      */
     @Override

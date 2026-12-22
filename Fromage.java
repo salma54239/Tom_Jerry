@@ -12,6 +12,7 @@ public class Fromage extends Element {
     /**
      * Crée un fromage à une position donnée.
      *
+     * <p>Auteur : Georges
      * @param x coordonnée horizontale
      * @param y coordonnée verticale
      * @param soin nombre de points de vie rendus à la souris
@@ -24,6 +25,7 @@ public class Fromage extends Element {
     /**
      * La souris regagne des points de vie, sans dépasser son maximum.
      *
+     * <p>Auteur : Djamel
      * @param souris personnage qui mange le fromage
      */
     @Override
@@ -36,6 +38,7 @@ public class Fromage extends Element {
     /**
      * Renvoie le symbole du fromage.
      *
+     * <p>Auteur : Georges
      * @return {@code 'F'}
      */
     @Override
