@@ -389,4 +389,92 @@ public class LabyrintheTest {
             }
         }
     }
+
+    // ---------- Mode triche ----------
+
+    private void activerTriche() {
+        jeu = new Labyrinthe(new Random(3), true);
+        level = jeu.getLevelActuel();
+        OutilsTest.viderObjets(level);
+        jerry = jeu.getSouris();
+    }
+
+    // testModeTricheEtatInitial() : en mode triche, Jerry commence avec 100 PV
+    @Test
+    void testModeTricheEtatInitial() {
+        activerTriche();
+        assertEquals(100, jerry.getPointsDeVie());
+        assertEquals(100, jerry.getPointsDeVieMax());
+        assertEquals(0, jerry.getCles());
+        assertEquals(1, jeu.getLevelActuel().getNumero());
+    }
+
+    // testModeTricheDesactive() : avec triche = false, les règles normales s'appliquent
+    @Test
+    void testModeTricheDesactive() {
+        jeu = new Labyrinthe(new Random(3), false);
+        level = jeu.getLevelActuel();
+        OutilsTest.viderObjets(level);
+        jerry = jeu.getSouris();
+        Chat tom = chatEn(2, 1, OutilsTest.TIRAGE_UNE_CASE);
+        jeu.jouerTour(1, 0);
+        assertEquals(5, jerry.getPointsDeVieMax());
+        assertEquals(2, tom.getPointsDeVie());
+    }
+
+    // testTricheChatVaincuEnUnCoup() : un seul coup suffit, Jerry reçoit quand même un coup de griffe
+    @Test
+    void testTricheChatVaincuEnUnCoup() {
+        activerTriche();
+        Chat tom = chatEn(2, 1, OutilsTest.TIRAGE_UNE_CASE);
+        assertEquals("Tom est vaincu !", jeu.jouerTour(1, 0));
+        assertFalse(tom.estVivant());
+        assertEquals(99, jerry.getPointsDeVie());
+        assertEquals(1, jerry.getxPosition());
+    }
+
+    // testTricheFromagePlafonne() : le fromage ne fait pas dépasser 100 PV
+    @Test
+    void testTricheFromagePlafonne() {
+        activerTriche();
+        jerry.subirDegats(1);
+        level.ajouterElement(new Fromage(2, 1, 3));
+        jeu.jouerTour(1, 0);
+        assertEquals(100, jerry.getPointsDeVie());
+    }
+
+    // testTricheNiveauSuivant() : les PV sont conservés d'un niveau à l'autre
+    @Test
+    void testTricheNiveauSuivant() {
+        activerTriche();
+        jerry.subirDegats(10);
+        jeu.levelSuivant();
+        assertEquals(90, jerry.getPointsDeVie());
+        assertEquals(100, jerry.getPointsDeVieMax());
+    }
+
+    // testTricheClesToujoursRequises() : la triche n'ouvre pas la porte sans les 3 clés
+    @Test
+    void testTricheClesToujoursRequises() {
+        activerTriche();
+        jerry.setPosition(8, 8);
+        assertEquals("La porte est fermée : il faut 3 clés", jeu.jouerTour(1, 0));
+    }
+
+    // ---------- Recommencer ----------
+
+    // testNouvellePartieApresTriche() : une nouvelle partie normale ne garde rien de la précédente
+    @Test
+    void testNouvellePartieApresTriche() {
+        activerTriche();
+        jeu.levelSuivant();
+        jerry.setNombreclé(2);
+
+        Labyrinthe nouvelle = new Labyrinthe(new Random(3));
+        assertEquals(1, nouvelle.getLevelActuel().getNumero());
+        assertEquals(5, nouvelle.getSouris().getPointsDeVie());
+        assertEquals(0, nouvelle.getSouris().getCles());
+        assertFalse(nouvelle.estGagne());
+        assertFalse(nouvelle.estPerdu());
+    }
 }

@@ -10,11 +10,11 @@ import java.util.Random;
  */
 public class Chat extends Personnage {
 
-    /** Probabilité que le chat reste immobile pendant un tour (10 %). */
-    private static final double PROBA_IMMOBILE = 0.10;
+    /** Probabilité que le chat reste immobile pendant un tour (7,5 %). */
+    private static final double PROBA_IMMOBILE = 0.075;
 
-    /** Probabilité que le chat avance de deux cases pendant un tour (15 %). */
-    private static final double PROBA_DEUX_CASES = 0.15;
+    /** Probabilité que le chat avance de deux cases pendant un tour (10 %). */
+    private static final double PROBA_DEUX_CASES = 0.10;
     // Sinon (75 %) : le chat avance d'une case
 
     /** Dégâts infligés à la souris à chaque attaque. */

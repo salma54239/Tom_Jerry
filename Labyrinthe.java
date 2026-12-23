@@ -22,6 +22,9 @@ public class Labyrinthe {
     /** Générateur utilisé pour placer aléatoirement les éléments des niveaux. */
     private Random random;
 
+    /** {@code true} si la partie se joue en mode triche. */
+    private boolean triche;
+
     /**
      * Construit une nouvelle partie composée de quatre niveaux et place
      * Jerry au point de départ du premier niveau.
@@ -30,8 +33,20 @@ public class Labyrinthe {
      * @param random générateur de nombres aléatoires utilisé pour créer les niveaux
      */
     public Labyrinthe(Random random){
+        this(random, false);
+    }
+
+    /**
+     * Construit une nouvelle partie, avec ou sans le mode triche.
+     * En mode triche, Jerry a 100 PV et bat un chat en un seul coup.
+     *
+     * @param random générateur de nombres aléatoires utilisé pour créer les niveaux
+     * @param triche {@code true} pour activer le mode triche
+     */
+    public Labyrinthe(Random random, boolean triche){
         this.random = random;
-        this.souris = new Souris("Jerry", 5, 0, 0, 0);
+        this.triche = triche;
+        this.souris = new Souris("Jerry", triche ? 100 : 5, 0, 0, 0);
         niveaux.add(Level.creerLevel1(random));
         niveaux.add(Level.creerLevel2(random));
         niveaux.add(Level.creerLevel3(random));
@@ -121,7 +136,7 @@ public class Labyrinthe {
         Chat cible = level.getChatEn(nx, ny);
         if (cible != null) {
             cible.Attaque(souris);
-            cible.setPointsDeVie(cible.getPointsDeVie() - 1);
+            cible.setPointsDeVie(triche ? 0 : cible.getPointsDeVie() - 1);
             if (!cible.estVivant()) {
                 return cible.getNom() + " est vaincu !";
             }

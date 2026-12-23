@@ -6,6 +6,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.Random;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -24,8 +25,11 @@ public class Main extends JPanel {
     /** Objet qui gère les règles et l'état du jeu. */
     private Labyrinthe jeu;
 
+    /** Message affiché au début de chaque partie. */
+    private static final String MESSAGE_DEPART = "Ramasse les clés puis va à la porte";
+
     /** Texte affiché sous la carte pour informer le joueur. */
-    private String message = "Ramasse les clés puis va à la porte";
+    private String message = MESSAGE_DEPART;
 
     /**
      * Crée la fenêtre de jeu et associe les commandes clavier au déplacement.
@@ -49,6 +53,8 @@ public class Main extends JPanel {
             @Override
             public void keyPressed(KeyEvent ev){
                 int touche = ev.getKeyCode();
+                // R : recommencer une fois la partie terminée
+                if (touche == KeyEvent.VK_R && (Main.this.jeu.estGagne() || Main.this.jeu.estPerdu())) recommencer(false);
                 if (touche == KeyEvent.VK_UP || touche == KeyEvent.VK_W) bouger(0, -1);
                 if (touche == KeyEvent.VK_DOWN || touche == KeyEvent.VK_S) bouger(0, 1);
                 if (touche == KeyEvent.VK_LEFT || touche == KeyEvent.VK_A) bouger(-1, 0);
@@ -86,6 +92,44 @@ public class Main extends JPanel {
             message = "Perdu, Jerry n'a plus de vie...";
         }
         repaint();
+
+        if (jeu.estGagne() || jeu.estPerdu()) {
+            proposerRecommencer();
+        }
+    }
+
+    /**
+     * Affiche une fenêtre de fin de partie permettant de rejouer ou de quitter.
+     * Si le joueur la ferme sans choisir, la touche R permet encore de rejouer.
+     */
+    private void proposerRecommencer(){
+        String[] options = { "Recommencer", "Mode triche", "Quitter" };
+        int choix = JOptionPane.showOptionDialog(this, message, "Fin de partie",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, options, options[0]);
+
+        if (choix == 0) {
+            recommencer(false);
+        } else if (choix == 1) {
+            recommencer(true);
+        } else if (choix == 2) {
+            System.exit(0);
+        } else {
+            message += "  (R pour recommencer)";
+            repaint();
+        }
+    }
+
+    /**
+     * Démarre une nouvelle partie depuis le premier niveau.
+     *
+     * @param triche {@code true} pour jouer en mode triche
+     */
+    private void recommencer(boolean triche){
+        jeu = new Labyrinthe(new Random(), triche);
+        message = triche ? "Mode triche activé : 100 PV, chats vaincus en un coup" : MESSAGE_DEPART;
+        repaint();
+        requestFocusInWindow();
     }
 
     /**
